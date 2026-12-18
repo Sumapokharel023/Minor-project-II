@@ -6,8 +6,9 @@
     <title>Applications - GigMitra</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/auth-guard.js"></script>
   </head>
-  <body class="font-sans bg-gray-50">
+  <body class="font-sans bg-gray-50" data-requires-auth="true">
     <header class="bg-midnight-blue border-b border-cyan-blue py-4">
       <div
         class="container mx-auto flex justify-between items-center px-4 md:px-0"
@@ -159,6 +160,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <select
+            id="application-job-filter"
             class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-blue"
           >
             <option>All Jobs</option>
@@ -168,6 +170,7 @@
           </select>
 
           <select
+            id="application-status-filter"
             class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-blue"
           >
             <option>All Status</option>
@@ -178,12 +181,14 @@
           </select>
 
           <input
+            id="application-date-filter"
             type="date"
             class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-blue"
             placeholder="From Date"
           />
 
           <button
+            id="apply-application-filters"
             class="bg-cyan-blue text-white px-4 py-2 rounded-lg hover:bg-vivid-sky-blue"
           >
             Apply Filters
@@ -419,31 +424,7 @@
       </div>
     </footer>
 
-    <script src="js/shared-data.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        // Add event listeners for View Resume and Interview buttons
-        const viewResumeButtons = document.querySelectorAll(".view-resume-btn");
-        const interviewButtons = document.querySelectorAll(".interview-btn");
-
-        viewResumeButtons.forEach(button => {
-          button.addEventListener("click", function () {
-            const applicationItem = this.closest(".application-item");
-            const applicant = applicationItem.getAttribute("data-applicant");
-            const job = applicationItem.getAttribute("data-job");
-            window.location.href = `view-resume.html?applicant=${encodeURIComponent(applicant)}&job=${encodeURIComponent(job)}`;
-          });
-        });
-
-        interviewButtons.forEach(button => {
-          button.addEventListener("click", function () {
-            const applicationItem = this.closest(".application-item");
-            const applicant = applicationItem.getAttribute("data-applicant");
-            const job = applicationItem.getAttribute("data-job");
-            window.location.href = `interview.html?applicant=${encodeURIComponent(applicant)}&job=${encodeURIComponent(job)}`;
-          });
-        });
-      });
-    </script>
+    <script src="js/api-client.js"></script>
+    <script src="js/applications-backend.js"></script>
   </body>
 </html>
